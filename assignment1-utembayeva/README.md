@@ -17,4 +17,4 @@ Node.js 22+. `npm install`, then `npm start` or `npm run dev`.
 | DELETE /api/movies/:id | `curl -X DELETE localhost:3000/api/movies/ID` |
 
 ## AI usage statement
-Claude (Anthropic) was used to generate the initial code, sample data, Postman collection and README.
+Claude only explain the task and transalate in russian
