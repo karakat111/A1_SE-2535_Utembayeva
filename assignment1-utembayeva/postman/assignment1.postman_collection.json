@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "assignment1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Info",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/"
+      }
+    },
+    {
+      "name": "List",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/movies?genre=sci-fi"
+      }
+    },
+    {
+      "name": "Get one",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/movies/1f2de5a0-ded7-4a25-9bce-c9b625579651"
+      }
+    },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/movies",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Up\",\"genre\":\"animation\",\"year\":2009,\"rating\":8.3}"
+        }
+      }
+    },
+    {
+      "name": "Replace",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/api/movies/1f2de5a0-ded7-4a25-9bce-c9b625579651",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Up\",\"genre\":\"animation\",\"year\":2009,\"rating\":8.3}"
+        }
+      }
+    },
+    {
+      "name": "Update",
+      "request": {
+        "method": "PATCH",
+        "url": "http://localhost:3000/api/movies/1f2de5a0-ded7-4a25-9bce-c9b625579651",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"rating\":9}"
+        }
+      }
+    },
+    {
+      "name": "Delete",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/movies/5be52699-6770-496f-ac1a-ee04e1f55b90"
+      }
+    },
+    {
+      "name": "Error: invalid JSON",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/movies",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{bad"
+        }
+      }
+    },
+    {
+      "name": "Error: validation",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/movies",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"rating\":20}"
+        }
+      }
+    },
+    {
+      "name": "Error: 404",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/movies/no-such-id"
+      }
+    },
+    {
+      "name": "Error: 405",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/movies"
+      }
+    }
+  ]
+}
